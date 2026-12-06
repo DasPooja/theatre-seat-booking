@@ -82,7 +82,7 @@ No separate Python, Node.js, or PostgreSQL installation is required when running
 1. Clone the repository:
 
 ```bash
-git clone <YOUR_PUBLIC_REPOSITORY_URL>
+git clone https://github.com/DasPooja/theatre-seat-booking.git
 cd theatre-booking
 ```
 
