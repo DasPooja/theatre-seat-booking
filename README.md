@@ -83,7 +83,7 @@ No separate Python, Node.js, or PostgreSQL installation is required when running
 
 ```bash
 git clone https://github.com/DasPooja/theatre-seat-booking.git
-cd theatre-booking
+cd theatre-seat-booking
 ```
 
 2. Build and start all services:
