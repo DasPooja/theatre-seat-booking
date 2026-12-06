@@ -9,6 +9,7 @@ import {
   Phone,
   Search,
   Ticket,
+  X,
   XCircle,
 } from "lucide-react";
 import api from "../api/axios";
@@ -45,6 +46,7 @@ function MyBookings() {
   const [searched, setSearched] = useState(false);
   const [loading, setLoading] = useState(false);
   const [cancellingId, setCancellingId] = useState<number | null>(null);
+  const [bookingToCancel, setBookingToCancel] = useState<number | null>(null);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
@@ -85,12 +87,6 @@ function MyBookings() {
   };
 
   const handleCancel = async (bookingId: number) => {
-    const confirmed = window.confirm(
-      "Are you sure you want to cancel this booking?"
-    );
-
-    if (!confirmed) return;
-
     setCancellingId(bookingId);
     setError("");
     setSuccess("");
@@ -108,6 +104,7 @@ function MyBookings() {
       );
     } finally {
       setCancellingId(null);
+      setBookingToCancel(null);
     }
   };
 
@@ -278,7 +275,7 @@ function MyBookings() {
                   {booking.status === "confirmed" && (
                     <div className="mt-5 flex justify-end">
                       <button
-                        onClick={() => handleCancel(booking.booking_id)}
+                        onClick={() => setBookingToCancel(booking.booking_id)}
                         disabled={cancellingId !== null}
                         className="rounded-lg border border-red-500/30 px-4 py-2 text-sm font-medium text-red-400 transition hover:bg-red-500/10 disabled:cursor-not-allowed disabled:opacity-50"
                       >
@@ -294,6 +291,60 @@ function MyBookings() {
           )}
         </section>
       </main>
+
+      {bookingToCancel !== null && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-5 backdrop-blur-sm"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget && cancellingId === null) {
+              setBookingToCancel(null);
+            }
+          }}
+        >
+          <section
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="cancel-dialog-title"
+            aria-describedby="cancel-dialog-description"
+            className="relative w-full max-w-md rounded-2xl border border-white/10 bg-[#111a2e] p-6 text-white shadow-2xl"
+          >
+            <button
+              type="button"
+              aria-label="Close dialog"
+              onClick={() => setBookingToCancel(null)}
+              disabled={cancellingId !== null}
+              className="absolute right-4 top-4 rounded-lg p-2 text-gray-400 transition hover:bg-white/10 hover:text-white disabled:opacity-50"
+            >
+              <X size={20} />
+            </button>
+            <h2 id="cancel-dialog-title" className="text-xl font-bold">
+              Cancel this booking?
+            </h2>
+            <p id="cancel-dialog-description" className="mt-2 text-sm leading-6 text-gray-400">
+              Booking #{bookingToCancel} will be cancelled and its seats will be
+              released.
+            </p>
+            <div className="mt-7 flex justify-end gap-3">
+              <button
+                type="button"
+                onClick={() => handleCancel(bookingToCancel)}
+                disabled={cancellingId !== null}
+                className="rounded-lg bg-red-500 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-red-400 disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                {cancellingId === bookingToCancel ? "Cancelling..." : "Confirm cancellation"}
+              </button>
+              <button
+                type="button"
+                onClick={() => setBookingToCancel(null)}
+                disabled={cancellingId !== null}
+                className="rounded-lg border border-white/15 px-4 py-2.5 text-sm font-medium text-gray-300 transition hover:bg-white/5 disabled:opacity-50"
+              >
+                Keep booking
+              </button>
+            </div>
+          </section>
+        </div>
+      )}
     </div>
   );
 }
