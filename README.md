@@ -104,7 +104,7 @@ The backend waits for the database health check, applies Alembic migrations, and
 
 | Service | URL |
 |---|---|
-| Frontend | http://localhost:5174 |
+| Frontend | http://localhost:5173 |
 | Backend API | http://localhost:8000 |
 | API Documentation | http://localhost:8000/docs |
 | Health Check | http://localhost:8000/health |
